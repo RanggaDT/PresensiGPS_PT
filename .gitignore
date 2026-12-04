@@ -1,0 +1,10 @@
+.env
+venv/
+__pycache__/
+*.pyc
+# Widget Preview related
+.widget_preview/
+
+build/
+.dart_tool/
+android/.gradle/
