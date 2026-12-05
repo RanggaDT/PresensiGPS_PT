@@ -14,7 +14,7 @@
    the Supabase dashboard with the matching NIP email, then link it with this
    SQL in the SQL Editor:
 
-   ```sql
+   ```sql   
    UPDATE public.karyawan AS k
    SET auth_user_id = u.id
    FROM auth.users AS u
