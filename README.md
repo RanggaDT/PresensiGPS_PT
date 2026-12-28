@@ -45,7 +45,7 @@ flutter run \
   --dart-define=SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
 ```
 
-Jangan memasukkan `service_role` key ke dalam aplikasi Flutter. Akun untuk login harus dibuat di Supabase Auth dan ditautkan ke profil pada tabel `karyawan`. Karyawan login menggunakan NIP dan password akun Auth; panduan setup menjelaskan langkah penautan akun. Untuk menjalankan backend sendiri, terapkan migrasi `supabase/migrations/20261203000000_attendance_rls.sql` terlebih dahulu.
+Jangan memasukkan `service_role` key ke dalam aplikasi Flutter. Akun untuk login harus dibuat di Supabase Auth dan ditautkan ke profil pada tabel `karyawan`. Karyawan login menggunakan NIP dan password akun Auth; panduan setup menjelaskan langkah penautan akun. Untuk menjalankan backend sendiri, terapkan migrasi `supabase/migrations/attendance_setup.sql` terlebih dahulu.
 
 ## Struktur project
 

@@ -5,7 +5,7 @@
    `admin01` and `admin02` accounts do not need to be created by the migration;
    verify their employee profiles have `role = 'admin'`.
 2. In the Supabase SQL Editor for project `ilorufctqhpklhonlooy`, run
-   `migrations/20261203000000_attendance_rls.sql`. It creates or updates the
+   `migrations/attendance_setup.sql`. It creates or updates the
    database functions and RLS policies; it does not create Auth users or alter
    existing HRD account links. It can be rerun: table/column creation is guarded,
    policies are replaced, functions use `CREATE OR REPLACE`, and the sample
