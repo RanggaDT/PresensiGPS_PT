@@ -140,7 +140,7 @@ class _PortalSidebar extends StatelessWidget {
         .join();
 
     return Container(
-      color: const Color(0xFFF3EFE5),
+      color: Colors.white,
       child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -157,7 +157,7 @@ class _PortalSidebar extends StatelessWidget {
                         height: 36,
                         alignment: Alignment.center,
                         decoration: const BoxDecoration(
-                          color: Color(0xFF203A34),
+                          color: Color(0xFF1D4ED8),
                           borderRadius: BorderRadius.only(
                             topLeft: Radius.circular(12),
                             bottomRight: Radius.circular(12),
@@ -166,7 +166,7 @@ class _PortalSidebar extends StatelessWidget {
                         child: const Text(
                           'NKD',
                           style: TextStyle(
-                            color: Color(0xFFF3EFE5),
+                            color: Colors.white,
                             fontSize: 10,
                             fontWeight: FontWeight.w900,
                             letterSpacing: 0.5,
@@ -178,7 +178,7 @@ class _PortalSidebar extends StatelessWidget {
                         child: Text(
                           'PRESENSI / GPS',
                           style: TextStyle(
-                            color: Color(0xFF203A34),
+                            color: Color(0xFF172033),
                             fontSize: 10,
                             fontWeight: FontWeight.w900,
                             letterSpacing: 1.1,
@@ -192,11 +192,11 @@ class _PortalSidebar extends StatelessWidget {
                     children: <Widget>[
                       CircleAvatar(
                         radius: 19,
-                        backgroundColor: const Color(0xFFD8B98A),
+                        backgroundColor: const Color(0xFFDBEAFE),
                         child: Text(
                           initials.isEmpty ? 'U' : initials,
                           style: const TextStyle(
-                            color: Color(0xFF203A34),
+                            color: Color(0xFF1D4ED8),
                             fontSize: 12,
                             fontWeight: FontWeight.w900,
                           ),
@@ -212,7 +212,7 @@ class _PortalSidebar extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                color: Color(0xFF203A34),
+                                color: Color(0xFF172033),
                                 fontSize: 12,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -225,7 +225,7 @@ class _PortalSidebar extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                color: Color(0xFF786D58),
+                                color: Color(0xFF64748B),
                                 fontSize: 9.5,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -238,7 +238,7 @@ class _PortalSidebar extends StatelessWidget {
                 ],
               ),
             ),
-            const Divider(height: 1, color: Color(0xFFDED5C4)),
+            const Divider(height: 1, color: Color(0xFFE5EAF1)),
             Expanded(
               child: ListView.separated(
                 padding: const EdgeInsets.fromLTRB(10, 14, 10, 14),
@@ -250,7 +250,7 @@ class _PortalSidebar extends StatelessWidget {
                   final bool selected = index == selectedIndex;
                   return Material(
                     color:
-                        selected ? const Color(0xFF203A34) : Colors.transparent,
+                        selected ? const Color(0xFF1D4ED8) : Colors.transparent,
                     borderRadius: BorderRadius.circular(9),
                     child: InkWell(
                       borderRadius: BorderRadius.circular(9),
@@ -266,16 +266,16 @@ class _PortalSidebar extends StatelessWidget {
                               destination.icon,
                               size: 19,
                               color: selected
-                                  ? const Color(0xFFF3EFE5)
-                                  : const Color(0xFF59645A),
+                                  ? Colors.white
+                                  : const Color(0xFF64748B),
                             ),
                             const SizedBox(width: 11),
                             Text(
                               destination.label,
                               style: TextStyle(
                                 color: selected
-                                    ? const Color(0xFFF3EFE5)
-                                    : const Color(0xFF3D493F),
+                                    ? Colors.white
+                                    : const Color(0xFF334155),
                                 fontSize: 12,
                                 fontWeight: selected
                                     ? FontWeight.w800
@@ -334,14 +334,14 @@ class _AccountProfileTab extends StatelessWidget {
     final bool isAdmin = user.role == UserRole.admin;
 
     return Container(
-      color: const Color(0xFFF3EFE5),
+      color: const Color(0xFFF4F7FB),
       child: ListView(
         padding: const EdgeInsets.all(20),
         children: <Widget>[
           const Text(
             'IDENTITAS AKUN',
             style: TextStyle(
-              color: Color(0xFF807763),
+              color: Color(0xFF64748B),
               fontSize: 10,
               fontWeight: FontWeight.w800,
               letterSpacing: 1.5,
@@ -350,24 +350,30 @@ class _AccountProfileTab extends StatelessWidget {
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(20),
-            decoration: const BoxDecoration(
-              color: Color(0xFF203A34),
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(24),
-                topRight: Radius.circular(5),
-                bottomLeft: Radius.circular(5),
-                bottomRight: Radius.circular(24),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: <Color>[Color(0xFF142B4D), Color(0xFF1D4ED8)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
               ),
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: <BoxShadow>[
+                BoxShadow(
+                  color: const Color(0xFF1D4ED8).withAlpha(24),
+                  blurRadius: 18,
+                  offset: const Offset(0, 8),
+                ),
+              ],
             ),
             child: Row(
               children: <Widget>[
                 CircleAvatar(
                   radius: 31,
-                  backgroundColor: const Color(0xFFD8B98A),
+                  backgroundColor: const Color(0xFFDBEAFE),
                   child: Text(
                     initials.isEmpty ? 'U' : initials,
                     style: const TextStyle(
-                      color: Color(0xFF203A34),
+                      color: Color(0xFF1D4ED8),
                       fontSize: 17,
                       fontWeight: FontWeight.w900,
                     ),
@@ -381,8 +387,7 @@ class _AccountProfileTab extends StatelessWidget {
                       Text(
                         user.namaLengkap,
                         style: const TextStyle(
-                          color: Color(0xFFF6F0E3),
-                          fontFamily: 'Georgia',
+                          color: Colors.white,
                           fontSize: 21,
                           height: 1.1,
                         ),
@@ -391,7 +396,7 @@ class _AccountProfileTab extends StatelessWidget {
                       Text(
                         isAdmin ? 'HRD / ADMIN' : 'KARYAWAN',
                         style: const TextStyle(
-                          color: Color(0xFFC9D2B8),
+                          color: Color(0xFFBFDBFE),
                           fontSize: 9,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 1.2,
@@ -406,8 +411,8 @@ class _AccountProfileTab extends StatelessWidget {
           const SizedBox(height: 14),
           Container(
             decoration: BoxDecoration(
-              color: const Color(0xFFFFFBF2),
-              border: Border.all(color: const Color(0xFFE3DAC8)),
+              color: Colors.white,
+              border: Border.all(color: const Color(0xFFE5EAF1)),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Column(
@@ -477,7 +482,7 @@ class _ProfileDetailRow extends StatelessWidget {
               child: Text(
                 label,
                 style: const TextStyle(
-                  color: Color(0xFF807763),
+                  color: Color(0xFF64748B),
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
                 ),
@@ -488,7 +493,7 @@ class _ProfileDetailRow extends StatelessWidget {
               child: Text(
                 value,
                 style: const TextStyle(
-                  color: Color(0xFF203A34),
+                  color: Color(0xFF172033),
                   fontSize: 12,
                   fontWeight: FontWeight.w800,
                 ),

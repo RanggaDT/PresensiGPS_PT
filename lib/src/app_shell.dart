@@ -52,7 +52,7 @@ class _PresensiGpsRootAppState extends State<PresensiGpsRootApp>
       listenable: _controller,
       builder: (BuildContext context, Widget? child) {
         final ColorScheme scheme = ColorScheme.fromSeed(
-          seedColor: const Color(0xFF1E3A8A),
+          seedColor: const Color(0xFF1D4ED8),
           brightness: Brightness.light,
         );
 
@@ -62,42 +62,56 @@ class _PresensiGpsRootAppState extends State<PresensiGpsRootApp>
           theme: ThemeData(
             useMaterial3: true,
             colorScheme: scheme,
-            scaffoldBackgroundColor: const Color(0xFFF8FAFC),
+            scaffoldBackgroundColor: const Color(0xFFF4F7FB),
             appBarTheme: const AppBarTheme(
-              backgroundColor: Color(0xFF0F172A),
-              foregroundColor: Colors.white,
+              backgroundColor: Colors.white,
+              foregroundColor: Color(0xFF172033),
               elevation: 0,
+              scrolledUnderElevation: 0,
+              surfaceTintColor: Colors.transparent,
               centerTitle: false,
+              iconTheme: IconThemeData(color: Color(0xFF334155)),
             ),
             cardTheme: CardThemeData(
               elevation: 0,
               color: Colors.white,
               margin: EdgeInsets.zero,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(16),
-                side: const BorderSide(color: Color(0xFFE2E8F0)),
+                borderRadius: BorderRadius.circular(18),
+                side: const BorderSide(color: Color(0xFFE5EAF1)),
+              ),
+            ),
+            elevatedButtonTheme: ElevatedButtonThemeData(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF1D4ED8),
+                foregroundColor: Colors.white,
+                minimumSize: const Size(0, 48),
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
               ),
             ),
             inputDecorationTheme: InputDecorationTheme(
               filled: true,
-              fillColor: const Color(0xFFF8FAFC),
+              fillColor: Colors.white,
               contentPadding: const EdgeInsets.symmetric(
-                horizontal: 14,
-                vertical: 12,
+                horizontal: 16,
+                vertical: 14,
               ),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+                borderRadius: BorderRadius.circular(14),
+                borderSide: const BorderSide(color: Color(0xFFD8E0EA)),
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+                borderRadius: BorderRadius.circular(14),
+                borderSide: const BorderSide(color: Color(0xFFD8E0EA)),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(14),
                 borderSide: const BorderSide(
-                  color: Color(0xFF1E3A8A),
-                  width: 1.8,
+                  color: Color(0xFF1D4ED8),
+                  width: 1.6,
                 ),
               ),
             ),

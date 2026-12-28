@@ -73,19 +73,19 @@ class _KaryawanHomeDashboardTabState extends State<KaryawanHomeDashboardTab> {
       padding: const EdgeInsets.all(16),
       children: <Widget>[
         Container(
-          padding: const EdgeInsets.all(15),
+          padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: <Color>[Color(0xFF10243A), Color(0xFF174A63)],
+              colors: <Color>[Color(0xFF142B4D), Color(0xFF1D4ED8)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(24),
             boxShadow: <BoxShadow>[
               BoxShadow(
-                color: const Color(0xFF123B52).withAlpha(28),
-                blurRadius: 18,
-                offset: const Offset(0, 8),
+                color: const Color(0xFF1D4ED8).withAlpha(30),
+                blurRadius: 22,
+                offset: const Offset(0, 10),
               ),
             ],
           ),
@@ -108,8 +108,8 @@ class _KaryawanHomeDashboardTabState extends State<KaryawanHomeDashboardTab> {
                       child: const Text(
                         'RUANG KERJA DIGITAL',
                         style: TextStyle(
-                          color: Color(0xFFB9E6DC),
-                          fontSize: 9,
+                          color: Color(0xFFBFDBFE),
+                          fontSize: 9.5,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.8,
                         ),
@@ -131,7 +131,7 @@ class _KaryawanHomeDashboardTabState extends State<KaryawanHomeDashboardTab> {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: Colors.white,
-                        fontSize: 21,
+                        fontSize: 23,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -139,8 +139,8 @@ class _KaryawanHomeDashboardTabState extends State<KaryawanHomeDashboardTab> {
                     Text(
                       GpsUtils.formatTanggal(DateTime.now()),
                       style: const TextStyle(
-                        color: Color(0xFFB9CED8),
-                        fontSize: 11,
+                        color: Color(0xFFDBEAFE),
+                        fontSize: 12,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -149,7 +149,7 @@ class _KaryawanHomeDashboardTabState extends State<KaryawanHomeDashboardTab> {
                       children: <Widget>[
                         Icon(
                           Icons.verified_user_rounded,
-                          color: Color(0xFF69D4AE),
+                          color: Color(0xFF6EE7B7),
                           size: 14,
                         ),
                         SizedBox(width: 5),
@@ -159,8 +159,8 @@ class _KaryawanHomeDashboardTabState extends State<KaryawanHomeDashboardTab> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              color: Color(0xFFD6E5EB),
-                              fontSize: 9.5,
+                              color: Color(0xFFE2E8F0),
+                              fontSize: 10,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -172,8 +172,8 @@ class _KaryawanHomeDashboardTabState extends State<KaryawanHomeDashboardTab> {
               ),
               const SizedBox(width: 10),
               const SizedBox(
-                width: 132,
-                height: 132,
+                width: 112,
+                height: 112,
                 child: OfficeScene(),
               ),
             ],
@@ -434,7 +434,7 @@ class _DailyAttendanceSummaryCard extends StatelessWidget {
     }
 
     return Material(
-      color: const Color(0xFFFFFBF2),
+      color: Colors.white,
       borderRadius: BorderRadius.circular(14),
       child: InkWell(
         onTap: onOpen,
@@ -442,7 +442,7 @@ class _DailyAttendanceSummaryCard extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
           decoration: BoxDecoration(
-            border: Border.all(color: const Color(0xFFE7DDC9)),
+            border: Border.all(color: const Color(0xFFE5EAF1)),
             borderRadius: BorderRadius.circular(14),
           ),
           child: Row(
@@ -463,7 +463,7 @@ class _DailyAttendanceSummaryCard extends StatelessWidget {
                     const Text(
                       'CATATAN HARI INI',
                       style: TextStyle(
-                        color: Color(0xFF786D58),
+                        color: Color(0xFF64748B),
                         fontSize: 9,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 1.1,
@@ -484,7 +484,7 @@ class _DailyAttendanceSummaryCard extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: Color(0xFF6D675D),
+                        color: Color(0xFF64748B),
                         fontSize: 10.5,
                       ),
                     ),
@@ -494,7 +494,7 @@ class _DailyAttendanceSummaryCard extends StatelessWidget {
               const SizedBox(width: 8),
               const Icon(
                 Icons.arrow_outward_rounded,
-                color: Color(0xFF344A42),
+                color: Color(0xFF334155),
                 size: 19,
               ),
             ],
