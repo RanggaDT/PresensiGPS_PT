@@ -30,6 +30,7 @@ part 'src/portal_navigation.dart';
 part 'src/employee_dashboard.dart';
 part 'src/employee_attendance.dart';
 part 'src/employee_reports.dart';
+part 'src/admin_dashboard.dart';
 part 'src/admin_portal.dart';
 part 'src/admin_reports.dart';
 part 'src/admin_employees.dart';

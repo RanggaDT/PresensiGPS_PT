@@ -86,6 +86,10 @@ class _AdminPortalViewState extends State<AdminPortalView> {
     }
 
     final List<Widget> pages = <Widget>[
+      AdminDashboardView(
+        controller: widget.controller,
+        onOpenLiveMonitor: () => setState(() => _tabIndex = 1),
+      ),
       OfficeMonitorTab(
         snapshots: gpsSnapshots,
         registeredStaffCount: widget.controller.databaseKaryawan.length,
@@ -109,7 +113,8 @@ class _AdminPortalViewState extends State<AdminPortalView> {
       subtitle: kNamaPerusahaan,
       selectedIndex: _tabIndex,
       destinations: const <_PortalDestination>[
-        _PortalDestination(label: 'Pantau', icon: Icons.space_dashboard),
+        _PortalDestination(label: 'Dashboard', icon: Icons.dashboard_outlined),
+        _PortalDestination(label: 'Live Monitor', icon: Icons.space_dashboard),
         _PortalDestination(label: 'Shift', icon: Icons.event_available),
         _PortalDestination(label: 'Laporan', icon: Icons.print_outlined),
         _PortalDestination(label: 'Karyawan', icon: Icons.groups_outlined),
@@ -119,7 +124,7 @@ class _AdminPortalViewState extends State<AdminPortalView> {
       pages: pages,
       onDestinationSelected: (int index) => setState(() => _tabIndex = index),
       onLogout: _logout,
-      backgroundColor: _tabIndex == 0 ? const Color(0xFF0B1220) : null,
+      backgroundColor: _tabIndex == 1 ? const Color(0xFF0B1220) : null,
     );
   }
 }
