@@ -318,7 +318,7 @@ class _KaryawanHomeDashboardTabState extends State<KaryawanHomeDashboardTab> {
               const SizedBox(height: 20),
               LayoutBuilder(
                 builder: (BuildContext context, BoxConstraints constraints) {
-                  final Widget title = const Text(
+                  const Widget title = Text(
                     'Jadwal Shift & Kegiatan Kantor',
                     style: TextStyle(
                       fontSize: 15.5,
