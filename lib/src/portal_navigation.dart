@@ -11,6 +11,78 @@ class _PortalDestination {
   const _PortalDestination({required this.label, required this.icon});
 }
 
+Future<void> _confirmLogout(
+  BuildContext context,
+  VoidCallback onLogout,
+) async {
+  final bool? confirmed = await showDialog<bool>(
+    context: context,
+    builder: (BuildContext dialogContext) => AlertDialog(
+      backgroundColor: Colors.white,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+      ),
+      title: const Row(
+        children: <Widget>[
+          Icon(Icons.logout_rounded, color: Color(0xFFDC2626), size: 22),
+          SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              'Keluar dari akun?',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+                color: Color(0xFF0F172A),
+              ),
+            ),
+          ),
+        ],
+      ),
+      content: const Text(
+        'Sesi Anda saat ini akan diakhiri. Anda perlu login kembali untuk mengakses portal PresensiGPS.',
+        style: TextStyle(
+          fontSize: 13,
+          color: Color(0xFF475569),
+          height: 1.45,
+        ),
+      ),
+      actions: <Widget>[
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: const Text(
+            'Batal',
+            style: TextStyle(
+              color: Color(0xFF64748B),
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+        ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFFDC2626),
+            foregroundColor: Colors.white,
+            minimumSize: const Size(0, 40),
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: const Text(
+            'Ya, Keluar',
+            style: TextStyle(fontWeight: FontWeight.w700),
+          ),
+        ),
+      ],
+    ),
+  );
+
+  if (confirmed == true) {
+    onLogout();
+  }
+}
+
 class _PortalNavigationShell extends StatelessWidget {
   final UserSession user;
   final String title;
@@ -55,6 +127,10 @@ class _PortalNavigationShell extends StatelessWidget {
           return Scaffold(
             backgroundColor: backgroundColor,
             appBar: AppBar(
+              toolbarHeight: 62,
+              shape: const Border(
+                bottom: BorderSide(color: Color(0xFFE2E8F0)),
+              ),
               leading: persistentSidebar
                   ? null
                   : Builder(
@@ -72,40 +148,86 @@ class _PortalNavigationShell extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontSize: 14.5,
+                      fontSize: 15.5,
                       fontWeight: FontWeight.w800,
+                      color: Color(0xFF0F172A),
                     ),
                   ),
+                  const SizedBox(height: 1),
                   Text(
                     subtitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontSize: 10.5,
-                      color: Color(0xFFCBD5E1),
+                      fontSize: 11.5,
+                      color: Color(0xFF64748B),
                       fontWeight: FontWeight.w500,
                     ),
                   ),
                 ],
               ),
               actions: <Widget>[
-                IconButton(
-                  tooltip: 'Keluar',
-                  onPressed: onLogout,
-                  icon: const Icon(Icons.logout_rounded),
-                ),
-                const SizedBox(width: 4),
+                if (persistentSidebar)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 18),
+                    child: Center(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 11,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFEFF6FF),
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(color: const Color(0xFFBFDBFE)),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: <Widget>[
+                            Container(
+                              width: 7,
+                              height: 7,
+                              decoration: const BoxDecoration(
+                                color: Color(0xFF16A34A),
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              user.role == UserRole.admin
+                                  ? 'Portal HRD'
+                                  : 'Portal Karyawan',
+                              style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFF1E3A8A),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
               ],
             ),
             drawer: persistentSidebar
                 ? null
                 : Drawer(
-                    width: math.min(320.0, constraints.maxWidth * 0.88),
+                    width: math.min(300.0, constraints.maxWidth * 0.86),
                     child: sidebar,
                   ),
             body: Row(
               children: <Widget>[
-                if (persistentSidebar) SizedBox(width: 248, child: sidebar),
+                if (persistentSidebar)
+                  Container(
+                    width: 256,
+                    decoration: const BoxDecoration(
+                      border: Border(
+                        right: BorderSide(color: Color(0xFFE2E8F0)),
+                      ),
+                    ),
+                    child: sidebar,
+                  ),
                 Expanded(child: pages[selectedIndex]),
               ],
             ),
@@ -146,88 +268,70 @@ class _PortalSidebar extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             Padding(
-              padding: const EdgeInsets.fromLTRB(19, 20, 16, 17),
+              padding: const EdgeInsets.fromLTRB(16, 18, 16, 14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
                   Row(
                     children: <Widget>[
                       Container(
-                        width: 36,
-                        height: 36,
-                        alignment: Alignment.center,
-                        decoration: const BoxDecoration(
-                          color: Color(0xFF1D4ED8),
-                          borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(12),
-                            bottomRight: Radius.circular(12),
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: Colors.black,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: const Color(0xFF1E3A8A).withAlpha(60),
+                            width: 1.5,
                           ),
                         ),
-                        child: const Text(
-                          'NKD',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 10,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: 0.5,
+                        child: ClipOval(
+                          child: Image.asset(
+                            'assets/images/logo_pt.jpeg',
+                            fit: BoxFit.cover,
+                            errorBuilder: (
+                              BuildContext context,
+                              Object error,
+                              StackTrace? stackTrace,
+                            ) {
+                              return Container(
+                                color: const Color(0xFF1E3A8A),
+                                alignment: Alignment.center,
+                                child: const Icon(
+                                  Icons.location_on_rounded,
+                                  color: Colors.white,
+                                  size: 20,
+                                ),
+                              );
+                            },
                           ),
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: 11),
                       const Expanded(
-                        child: Text(
-                          'PRESENSI / GPS',
-                          style: TextStyle(
-                            color: Color(0xFF172033),
-                            fontSize: 10,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: 1.1,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
-                  Row(
-                    children: <Widget>[
-                      CircleAvatar(
-                        radius: 19,
-                        backgroundColor: const Color(0xFFDBEAFE),
-                        child: Text(
-                          initials.isEmpty ? 'U' : initials,
-                          style: const TextStyle(
-                            color: Color(0xFF1D4ED8),
-                            fontSize: 12,
-                            fontWeight: FontWeight.w900,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
                             Text(
-                              user.namaLengkap,
+                              'PresensiGPS',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: Color(0xFF172033),
-                                fontSize: 12,
+                              style: TextStyle(
+                                color: Color(0xFF0F172A),
+                                fontSize: 13.5,
                                 fontWeight: FontWeight.w800,
+                                letterSpacing: 0.2,
                               ),
                             ),
-                            const SizedBox(height: 2),
+                            SizedBox(height: 1),
                             Text(
-                              user.role == UserRole.admin
-                                  ? 'HRD / ADMIN'
-                                  : 'NIP ${user.nipOrUsername}',
+                              kNamaPerusahaan,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: Color(0xFF64748B),
-                                fontSize: 9.5,
-                                fontWeight: FontWeight.w700,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ],
@@ -235,54 +339,143 @@ class _PortalSidebar extends StatelessWidget {
                       ),
                     ],
                   ),
+                  const SizedBox(height: 16),
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF8FAFC),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                    ),
+                    child: Row(
+                      children: <Widget>[
+                        CircleAvatar(
+                          radius: 18,
+                          backgroundColor: const Color(0xFFDBEAFE),
+                          child: Text(
+                            initials.isEmpty ? 'U' : initials,
+                            style: const TextStyle(
+                              color: Color(0xFF1E3A8A),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(
+                                user.namaLengkap,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: Color(0xFF0F172A),
+                                  fontSize: 12.2,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                user.role == UserRole.admin
+                                    ? 'HRD / Admin'
+                                    : 'NIP ${user.nipOrUsername}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: Color(0xFF64748B),
+                                  fontSize: 10.2,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
-            const Divider(height: 1, color: Color(0xFFE5EAF1)),
+            const Divider(height: 1, color: Color(0xFFE2E8F0)),
+            const Padding(
+              padding: EdgeInsets.fromLTRB(18, 14, 16, 6),
+              child: Text(
+                'MENU UTAMA',
+                style: TextStyle(
+                  color: Color(0xFF94A3B8),
+                  fontSize: 10,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.0,
+                ),
+              ),
+            ),
             Expanded(
               child: ListView.separated(
-                padding: const EdgeInsets.fromLTRB(10, 14, 10, 14),
+                padding: const EdgeInsets.fromLTRB(12, 4, 12, 14),
                 itemCount: destinations.length,
                 separatorBuilder: (BuildContext context, int index) =>
-                    const SizedBox(height: 3),
+                    const SizedBox(height: 4),
                 itemBuilder: (BuildContext context, int index) {
                   final _PortalDestination destination = destinations[index];
                   final bool selected = index == selectedIndex;
-                  return Material(
-                    color:
-                        selected ? const Color(0xFF1D4ED8) : Colors.transparent,
-                    borderRadius: BorderRadius.circular(9),
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(9),
-                      onTap: () => onDestinationSelected(index),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 11,
-                        ),
-                        child: Row(
-                          children: <Widget>[
-                            Icon(
-                              destination.icon,
-                              size: 19,
-                              color: selected
-                                  ? Colors.white
-                                  : const Color(0xFF64748B),
-                            ),
-                            const SizedBox(width: 11),
-                            Text(
-                              destination.label,
-                              style: TextStyle(
+                  return Container(
+                    decoration: BoxDecoration(
+                      color: selected
+                          ? const Color(0xFF1E3A8A)
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(11),
+                      boxShadow: selected
+                          ? <BoxShadow>[
+                              BoxShadow(
+                                color: const Color(0xFF1E3A8A).withAlpha(45),
+                                blurRadius: 10,
+                                offset: const Offset(0, 4),
+                              ),
+                            ]
+                          : null,
+                    ),
+                    child: Material(
+                      color: Colors.transparent,
+                      borderRadius: BorderRadius.circular(11),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(11),
+                        hoverColor: const Color(0xFFF1F5F9),
+                        onTap: () => onDestinationSelected(index),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 13,
+                            vertical: 11.5,
+                          ),
+                          child: Row(
+                            children: <Widget>[
+                              Icon(
+                                destination.icon,
+                                size: 19,
                                 color: selected
                                     ? Colors.white
-                                    : const Color(0xFF334155),
-                                fontSize: 12,
-                                fontWeight: selected
-                                    ? FontWeight.w800
-                                    : FontWeight.w600,
+                                    : const Color(0xFF64748B),
                               ),
-                            ),
-                          ],
+                              const SizedBox(width: 11),
+                              Expanded(
+                                child: Text(
+                                  destination.label,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: selected
+                                        ? Colors.white
+                                        : const Color(0xFF334155),
+                                    fontSize: 12.8,
+                                    fontWeight: selected
+                                        ? FontWeight.w700
+                                        : FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -290,22 +483,26 @@ class _PortalSidebar extends StatelessWidget {
                 },
               ),
             ),
+            const Divider(height: 1, color: Color(0xFFE2E8F0)),
             Padding(
-              padding: const EdgeInsets.fromLTRB(10, 0, 10, 13),
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 14),
               child: TextButton.icon(
                 style: TextButton.styleFrom(
                   alignment: Alignment.centerLeft,
-                  foregroundColor: const Color(0xFF9A4938),
+                  foregroundColor: const Color(0xFFB91C1C),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 11,
                   ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
-                onPressed: onLogout,
+                onPressed: () => _confirmLogout(context, onLogout),
                 icon: const Icon(Icons.logout_rounded, size: 18),
                 label: const Text(
                   'Keluar dari akun',
-                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5),
                 ),
               ),
             ),
@@ -334,168 +531,312 @@ class _AccountProfileTab extends StatelessWidget {
     final bool isAdmin = user.role == UserRole.admin;
 
     return Container(
-      color: const Color(0xFFF4F7FB),
-      child: ListView(
-        padding: const EdgeInsets.all(20),
-        children: <Widget>[
-          const Text(
-            'IDENTITAS AKUN',
-            style: TextStyle(
-              color: Color(0xFF64748B),
-              fontSize: 10,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 1.5,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Container(
+      color: const Color(0xFFF1F5F9),
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 780),
+          child: ListView(
             padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: <Color>[Color(0xFF142B4D), Color(0xFF1D4ED8)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
+            children: <Widget>[
+              const Text(
+                'IDENTITAS AKUN',
+                style: TextStyle(
+                  color: Color(0xFF64748B),
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.4,
+                ),
               ),
-              borderRadius: BorderRadius.circular(20),
-              boxShadow: <BoxShadow>[
-                BoxShadow(
-                  color: const Color(0xFF1D4ED8).withAlpha(24),
-                  blurRadius: 18,
-                  offset: const Offset(0, 8),
-                ),
-              ],
-            ),
-            child: Row(
-              children: <Widget>[
-                CircleAvatar(
-                  radius: 31,
-                  backgroundColor: const Color(0xFFDBEAFE),
-                  child: Text(
-                    initials.isEmpty ? 'U' : initials,
-                    style: const TextStyle(
-                      color: Color(0xFF1D4ED8),
-                      fontSize: 17,
-                      fontWeight: FontWeight.w900,
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(22),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: <Color>[Color(0xFF0F172A), Color(0xFF1E3A8A)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: <BoxShadow>[
+                    BoxShadow(
+                      color: const Color(0xFF0F172A).withAlpha(35),
+                      blurRadius: 18,
+                      offset: const Offset(0, 8),
                     ),
-                  ),
+                  ],
                 ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        user.namaLengkap,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 21,
-                          height: 1.1,
+                child: Row(
+                  children: <Widget>[
+                    Container(
+                      padding: const EdgeInsets.all(2.5),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: Colors.white.withAlpha(110),
+                          width: 2,
                         ),
                       ),
-                      const SizedBox(height: 5),
-                      Text(
-                        isAdmin ? 'HRD / ADMIN' : 'KARYAWAN',
-                        style: const TextStyle(
-                          color: Color(0xFFBFDBFE),
-                          fontSize: 9,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 1.2,
+                      child: CircleAvatar(
+                        radius: 29,
+                        backgroundColor: const Color(0xFFDBEAFE),
+                        child: Text(
+                          initials.isEmpty ? 'U' : initials,
+                          style: const TextStyle(
+                            color: Color(0xFF1E3A8A),
+                            fontSize: 18,
+                            fontWeight: FontWeight.w900,
+                          ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            user.namaLengkap,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 21,
+                              fontWeight: FontWeight.w800,
+                              height: 1.15,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Wrap(
+                            spacing: 6,
+                            runSpacing: 6,
+                            children: <Widget>[
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 9,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withAlpha(30),
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
+                                child: Text(
+                                  isAdmin ? 'HRD / ADMIN' : 'KARYAWAN',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: 0.7,
+                                  ),
+                                ),
+                              ),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 9,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFF16A34A).withAlpha(55),
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
+                                child: Text(
+                                  isAdmin
+                                      ? user.nipOrUsername
+                                      : 'NIP ${user.nipOrUsername}',
+                                  style: const TextStyle(
+                                    color: Color(0xFFDCFCE7),
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: Colors.black,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: Colors.white.withAlpha(65),
+                          width: 1.5,
+                        ),
+                      ),
+                      child: ClipOval(
+                        child: Image.asset(
+                          'assets/images/logo_pt.jpeg',
+                          fit: BoxFit.cover,
+                          errorBuilder: (
+                            BuildContext context,
+                            Object error,
+                            StackTrace? stackTrace,
+                          ) {
+                            return const Icon(
+                              Icons.verified_user_rounded,
+                              color: Colors.white,
+                              size: 20,
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: const Color(0xFFE5EAF1)),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Column(
-              children: <Widget>[
-                _ProfileDetailRow(
-                  label: isAdmin ? 'Username HRD' : 'NIP',
-                  value: user.nipOrUsername,
+              ),
+              const SizedBox(height: 16),
+              Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  borderRadius: BorderRadius.circular(16),
                 ),
-                const Divider(height: 1, indent: 15, endIndent: 15),
-                _ProfileDetailRow(
-                  label: 'Jabatan / Divisi',
-                  value: user.divisiAtauJabatan,
+                child: Column(
+                  children: <Widget>[
+                    _ProfileDetailRow(
+                      icon: Icons.badge_outlined,
+                      label: isAdmin ? 'Username HRD' : 'NIP',
+                      value: user.nipOrUsername,
+                    ),
+                    const Divider(height: 1, indent: 16, endIndent: 16),
+                    _ProfileDetailRow(
+                      icon: Icons.work_outline_rounded,
+                      label: 'Jabatan / Divisi',
+                      value: user.divisiAtauJabatan,
+                    ),
+                    const Divider(height: 1, indent: 16, endIndent: 16),
+                    _ProfileDetailRow(
+                      icon: Icons.manage_accounts_outlined,
+                      label: 'Tipe Akun',
+                      value: isAdmin ? 'Administrator HRD' : 'Karyawan',
+                    ),
+                    const Divider(height: 1, indent: 16, endIndent: 16),
+                    _ProfileDetailRow(
+                      icon: Icons.tag_rounded,
+                      label: isAdmin ? 'ID Akun' : 'ID Karyawan',
+                      value: user.id,
+                    ),
+                  ],
                 ),
-                const Divider(height: 1, indent: 15, endIndent: 15),
-                _ProfileDetailRow(
-                  label: 'Tipe akun',
-                  value: isAdmin ? 'Administrator HRD' : 'Karyawan',
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'INFORMASI SISTEM & KEBIJAKAN',
+                style: TextStyle(
+                  color: Color(0xFF64748B),
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.4,
                 ),
-                const Divider(height: 1, indent: 15, endIndent: 15),
-                _ProfileDetailRow(label: 'ID sesi', value: user.id),
-              ],
-            ),
+              ),
+              const SizedBox(height: 10),
+              Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: const Column(
+                  children: <Widget>[
+                    _ProfileDetailRow(
+                      icon: Icons.apartment_rounded,
+                      label: 'Perusahaan',
+                      value: kNamaPerusahaan,
+                    ),
+                    Divider(height: 1, indent: 16, endIndent: 16),
+                    _ProfileDetailRow(
+                      icon: Icons.radar_rounded,
+                      label: 'Batas Geofence',
+                      value: 'Maks. 50 meter dari titik kantor',
+                    ),
+                    Divider(height: 1, indent: 16, endIndent: 16),
+                    _ProfileDetailRow(
+                      icon: Icons.qr_code_2_rounded,
+                      label: 'Metode Presensi',
+                      value: 'Geofencing GPS & Dynamic Rolling QR',
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFEFF6FF),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: const Color(0xFFBFDBFE)),
+                ),
+                child: const Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Icon(
+                      Icons.info_outline_rounded,
+                      color: Color(0xFF1E3A8A),
+                      size: 18,
+                    ),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'Data profil dikelola oleh HRD. Hubungi administrator jika nama, jabatan, divisi, atau kata sandi akun perlu diperbarui.',
+                        style: TextStyle(
+                          color: Color(0xFF1E3A8A),
+                          fontSize: 11.8,
+                          height: 1.45,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 12),
-          const Text(
-            'Data profil dikelola oleh HRD. Hubungi administrator jika nama, jabatan, atau divisi perlu diperbarui.',
-            style: TextStyle(
-              color: Color(0xFF716B5F),
-              fontSize: 11,
-              height: 1.45,
-            ),
-          ),
-          const SizedBox(height: 20),
-          OutlinedButton.icon(
-            onPressed: onLogout,
-            style: OutlinedButton.styleFrom(
-              foregroundColor: const Color(0xFF9A4938),
-              side: const BorderSide(color: Color(0xFFB88C7C)),
-              padding: const EdgeInsets.symmetric(vertical: 13),
-            ),
-            icon: const Icon(Icons.logout_rounded, size: 18),
-            label: const Text(
-              'Keluar dari akun',
-              style: TextStyle(fontWeight: FontWeight.w800),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
 }
 
 class _ProfileDetailRow extends StatelessWidget {
+  final IconData icon;
   final String label;
   final String value;
 
-  const _ProfileDetailRow({required this.label, required this.value});
+  const _ProfileDetailRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 14),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
+            Icon(icon, size: 18, color: const Color(0xFF64748B)),
+            const SizedBox(width: 10),
             SizedBox(
               width: 112,
               child: Text(
                 label,
                 style: const TextStyle(
                   color: Color(0xFF64748B),
-                  fontSize: 11,
+                  fontSize: 11.8,
                   fontWeight: FontWeight.w600,
                 ),
               ),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: 8),
             Expanded(
               child: Text(
                 value,
                 style: const TextStyle(
-                  color: Color(0xFF172033),
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
+                  color: Color(0xFF0F172A),
+                  fontSize: 12.2,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ),
@@ -517,6 +858,14 @@ class KaryawanPortalView extends StatefulWidget {
 }
 
 class _KaryawanPortalViewState extends State<KaryawanPortalView> {
+  static const List<String> _tabTitles = <String>[
+    'Dashboard Karyawan',
+    'Hari Ini',
+    'Presensi GPS & QR',
+    'Laporan Kehadiran',
+    'Profil Akun',
+  ];
+
   int _tabIndex = 0;
 
   void _bukaHalamanAbsen(String idJadwal) {
@@ -536,8 +885,6 @@ class _KaryawanPortalViewState extends State<KaryawanPortalView> {
     setState(() => _tabIndex = 0);
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        backgroundColor: Color(0xFF0F172A),
-        behavior: SnackBarBehavior.floating,
         duration: Duration(seconds: 2),
         content: Text('Kembali ke Dashboard Karyawan.'),
       ),
@@ -580,12 +927,12 @@ class _KaryawanPortalViewState extends State<KaryawanPortalView> {
 
     return _PortalNavigationShell(
       user: user,
-      title: 'Ruang karyawan',
+      title: _tabTitles[_tabIndex],
       subtitle: 'NIP ${user.nipOrUsername} · ${user.divisiAtauJabatan}',
       selectedIndex: _tabIndex,
       destinations: const <_PortalDestination>[
         _PortalDestination(label: 'Dashboard', icon: Icons.space_dashboard),
-        _PortalDestination(label: 'Hari ini', icon: Icons.today),
+        _PortalDestination(label: 'Hari Ini', icon: Icons.today),
         _PortalDestination(label: 'Presensi', icon: Icons.my_location),
         _PortalDestination(label: 'Laporan', icon: Icons.fact_check_outlined),
         _PortalDestination(label: 'Profil', icon: Icons.person_outline),

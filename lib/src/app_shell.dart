@@ -52,7 +52,7 @@ class _PresensiGpsRootAppState extends State<PresensiGpsRootApp>
       listenable: _controller,
       builder: (BuildContext context, Widget? child) {
         final ColorScheme scheme = ColorScheme.fromSeed(
-          seedColor: const Color(0xFF1D4ED8),
+          seedColor: const Color(0xFF1E3A8A),
           brightness: Brightness.light,
         );
 
@@ -62,10 +62,15 @@ class _PresensiGpsRootAppState extends State<PresensiGpsRootApp>
           theme: ThemeData(
             useMaterial3: true,
             colorScheme: scheme,
-            scaffoldBackgroundColor: const Color(0xFFF4F7FB),
+            scaffoldBackgroundColor: const Color(0xFFF1F5F9),
+            dividerTheme: const DividerThemeData(
+              color: Color(0xFFE2E8F0),
+              thickness: 1,
+              space: 1,
+            ),
             appBarTheme: const AppBarTheme(
               backgroundColor: Colors.white,
-              foregroundColor: Color(0xFF172033),
+              foregroundColor: Color(0xFF0F172A),
               elevation: 0,
               scrolledUnderElevation: 0,
               surfaceTintColor: Colors.transparent,
@@ -77,40 +82,70 @@ class _PresensiGpsRootAppState extends State<PresensiGpsRootApp>
               color: Colors.white,
               margin: EdgeInsets.zero,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(18),
-                side: const BorderSide(color: Color(0xFFE5EAF1)),
+                borderRadius: BorderRadius.circular(16),
+                side: const BorderSide(color: Color(0xFFE2E8F0)),
               ),
             ),
             elevatedButtonTheme: ElevatedButtonThemeData(
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF1D4ED8),
+                backgroundColor: const Color(0xFF1E3A8A),
                 foregroundColor: Colors.white,
-                minimumSize: const Size(0, 48),
+                minimumSize: const Size(0, 46),
                 elevation: 0,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
+                textStyle: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 13,
                 ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+            outlinedButtonTheme: OutlinedButtonThemeData(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: const Color(0xFF1E3A8A),
+                minimumSize: const Size(0, 44),
+                side: const BorderSide(color: Color(0xFFCBD5E1)),
+                textStyle: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 12.5,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+            snackBarTheme: SnackBarThemeData(
+              backgroundColor: const Color(0xFF0F172A),
+              behavior: SnackBarBehavior.floating,
+              contentTextStyle: const TextStyle(
+                color: Colors.white,
+                fontSize: 12.5,
+                fontWeight: FontWeight.w500,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
               ),
             ),
             inputDecorationTheme: InputDecorationTheme(
               filled: true,
               fillColor: Colors.white,
               contentPadding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 14,
+                horizontal: 14,
+                vertical: 13,
               ),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
-                borderSide: const BorderSide(color: Color(0xFFD8E0EA)),
+                borderRadius: BorderRadius.circular(12),
+                borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
-                borderSide: const BorderSide(color: Color(0xFFD8E0EA)),
+                borderRadius: BorderRadius.circular(12),
+                borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(12),
                 borderSide: const BorderSide(
-                  color: Color(0xFF1D4ED8),
+                  color: Color(0xFF1E3A8A),
                   width: 1.6,
                 ),
               ),
@@ -194,6 +229,7 @@ class SoftBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: fg.withAlpha(40)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -231,16 +267,16 @@ class KeyValueRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3.5),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           SizedBox(
-            width: 110,
+            width: 114,
             child: Text(
               label,
               style: const TextStyle(
-                fontSize: 11.8,
+                fontSize: 12,
                 color: Color(0xFF64748B),
                 fontWeight: FontWeight.w500,
               ),
@@ -248,13 +284,13 @@ class KeyValueRow extends StatelessWidget {
           ),
           const Text(
             ': ',
-            style: TextStyle(fontSize: 11.8, color: Color(0xFF64748B)),
+            style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
           ),
           Expanded(
             child: Text(
               value,
               style: TextStyle(
-                fontSize: 11.8,
+                fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: valueColor ?? const Color(0xFF0F172A),
               ),

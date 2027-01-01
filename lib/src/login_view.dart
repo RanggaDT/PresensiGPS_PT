@@ -79,15 +79,33 @@ class _LoginViewState extends State<LoginView> {
                     child: Column(
                       children: <Widget>[
                         Container(
-                          padding: const EdgeInsets.all(11),
+                          width: 76,
+                          height: 76,
+                          padding: const EdgeInsets.all(1.5),
                           decoration: BoxDecoration(
-                            color: Colors.white.withAlpha(25),
+                            color: Colors.black,
                             shape: BoxShape.circle,
+                            border: Border.all(
+                              color: Colors.white.withAlpha(50),
+                              width: 1.5,
+                            ),
                           ),
-                          child: const Icon(
-                            Icons.business_center_rounded,
-                            color: Colors.white,
-                            size: 32,
+                          child: ClipOval(
+                            child: Image.asset(
+                              'assets/images/logo_pt.jpeg',
+                              fit: BoxFit.cover,
+                              errorBuilder: (
+                                BuildContext context,
+                                Object error,
+                                StackTrace? stackTrace,
+                              ) {
+                                return const Icon(
+                                  Icons.business_center_rounded,
+                                  color: Colors.white,
+                                  size: 32,
+                                );
+                              },
+                            ),
                           ),
                         ),
                         const SizedBox(height: 10),

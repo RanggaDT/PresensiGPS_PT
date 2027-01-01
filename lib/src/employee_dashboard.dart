@@ -37,6 +37,14 @@ class _KaryawanHomeDashboardTabState extends State<KaryawanHomeDashboardTab> {
         : ((riwayat.length / totalJadwal) * 100).round().clamp(0, 100);
     final int totalPoin = widget.controller.totalPoinUserLogin;
     final DateTime today = DateTime.now();
+    final String sapaan = today.hour < 11
+        ? 'pagi'
+        : today.hour < 15
+            ? 'siang'
+            : today.hour < 18
+                ? 'sore'
+                : 'malam';
+
     final List<LaporanPresensi> todayRecords = riwayat
         .where(
           (LaporanPresensi laporan) =>
@@ -57,6 +65,7 @@ class _KaryawanHomeDashboardTabState extends State<KaryawanHomeDashboardTab> {
         break;
       }
     }
+
     final List<JadwalKerjaShift> filtered =
         widget.controller.daftarJadwal.where((JadwalKerjaShift a) {
       final bool sudah = widget.controller.laporanUserUntukJadwal(a.id) != null;
@@ -69,100 +78,180 @@ class _KaryawanHomeDashboardTabState extends State<KaryawanHomeDashboardTab> {
       return true;
     }).toList();
 
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: <Widget>[
-        Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: <Color>[Color(0xFF142B4D), Color(0xFF1D4ED8)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: <BoxShadow>[
-              BoxShadow(
-                color: const Color(0xFF1D4ED8).withAlpha(30),
-                blurRadius: 22,
-                offset: const Offset(0, 10),
-              ),
-            ],
-          ),
-          child: Row(
+    return Container(
+      color: const Color(0xFFF1F5F9),
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 960),
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
             children: <Widget>[
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
+              Container(
+                padding: const EdgeInsets.all(22),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: <Color>[Color(0xFF0F172A), Color(0xFF1E3A8A)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: <BoxShadow>[
+                    BoxShadow(
+                      color: const Color(0xFF0F172A).withAlpha(35),
+                      blurRadius: 20,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: Row(
                   children: <Widget>[
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 9,
-                        vertical: 5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withAlpha(20),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: const Text(
-                        'RUANG KERJA DIGITAL',
-                        style: TextStyle(
-                          color: Color(0xFFBFDBFE),
-                          fontSize: 9.5,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.8,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      'Selamat ${DateTime.now().hour < 11 ? 'pagi' : DateTime.now().hour < 15 ? 'siang' : DateTime.now().hour < 18 ? 'sore' : 'malam'},',
-                      style: const TextStyle(
-                        color: Color(0xFFD6E5EB),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      user.namaLengkap.split(' ').first,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 23,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      GpsUtils.formatTanggal(DateTime.now()),
-                      style: const TextStyle(
-                        color: Color(0xFFDBEAFE),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    const Row(
-                      children: <Widget>[
-                        Icon(
-                          Icons.verified_user_rounded,
-                          color: Color(0xFF6EE7B7),
-                          size: 14,
-                        ),
-                        SizedBox(width: 5),
-                        Flexible(
-                          child: Text(
-                            'Presensi aman & terverifikasi',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: Color(0xFFE2E8F0),
-                              fontSize: 10,
-                              fontWeight: FontWeight.w600,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4.5,
                             ),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withAlpha(22),
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: const Text(
+                              'RUANG KERJA DIGITAL',
+                              style: TextStyle(
+                                color: Color(0xFFBFDBFE),
+                                fontSize: 9.5,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 0.9,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 11),
+                          Text(
+                            'Selamat $sapaan,',
+                            style: const TextStyle(
+                              color: Color(0xFFCBD5E1),
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            user.namaLengkap,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 22,
+                              height: 1.15,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Wrap(
+                            spacing: 12,
+                            runSpacing: 6,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: <Widget>[
+                              Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: <Widget>[
+                                  const Icon(
+                                    Icons.calendar_today_rounded,
+                                    color: Color(0xFFBFDBFE),
+                                    size: 13,
+                                  ),
+                                  const SizedBox(width: 5),
+                                  Text(
+                                    GpsUtils.formatTanggal(today),
+                                    style: const TextStyle(
+                                      color: Color(0xFFE2E8F0),
+                                      fontSize: 11.8,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: <Widget>[
+                                  Icon(
+                                    Icons.verified_user_rounded,
+                                    color: Color(0xFF4ADE80),
+                                    size: 14,
+                                  ),
+                                  SizedBox(width: 5),
+                                  Text(
+                                    'Presensi aman & terverifikasi',
+                                    style: TextStyle(
+                                      color: Color(0xFFDCFCE7),
+                                      fontSize: 11.2,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Container(
+                          width: 78,
+                          height: 78,
+                          decoration: BoxDecoration(
+                            color: Colors.black,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: Colors.white.withAlpha(65),
+                              width: 2,
+                            ),
+                            boxShadow: <BoxShadow>[
+                              BoxShadow(
+                                color: const Color(0xFF000000).withAlpha(60),
+                                blurRadius: 14,
+                                offset: const Offset(0, 6),
+                              ),
+                            ],
+                          ),
+                          child: ClipOval(
+                            child: Image.asset(
+                              'assets/images/logo_pt.jpeg',
+                              fit: BoxFit.cover,
+                              errorBuilder: (
+                                BuildContext context,
+                                Object error,
+                                StackTrace? stackTrace,
+                              ) {
+                                return Container(
+                                  color: Colors.white.withAlpha(20),
+                                  alignment: Alignment.center,
+                                  child: const Icon(
+                                    Icons.location_on_rounded,
+                                    color: Color(0xFF4ADE80),
+                                    size: 34,
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        const Text(
+                          'PresensiGPS',
+                          style: TextStyle(
+                            color: Color(0xFFE2E8F0),
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.3,
                           ),
                         ),
                       ],
@@ -170,224 +259,316 @@ class _KaryawanHomeDashboardTabState extends State<KaryawanHomeDashboardTab> {
                   ],
                 ),
               ),
-              const SizedBox(width: 10),
-              const SizedBox(
-                width: 112,
-                height: 112,
-                child: OfficeScene(),
+              const SizedBox(height: 14),
+              _DailyAttendanceSummaryCard(
+                latestToday: latestToday,
+                activeToday: activeToday,
+                onOpen: widget.onOpenDailyAttendance,
               ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 14),
-        _DailyAttendanceSummaryCard(
-          latestToday: latestToday,
-          activeToday: activeToday,
-          onOpen: widget.onOpenDailyAttendance,
-        ),
-        const SizedBox(height: 14),
-        LayoutBuilder(
-          builder: (BuildContext context, BoxConstraints constraints) {
-            final int columns = constraints.maxWidth >= 600 ? 4 : 2;
-            final double cardWidth =
-                (constraints.maxWidth - (columns - 1) * 10) / columns;
-            return Wrap(
-              spacing: 10,
-              runSpacing: 10,
-              children: <Widget>[
-                SizedBox(
-                  width: cardWidth,
-                  child: _StatCard(
-                    label: 'Hadir',
-                    value: '$jmlHadir',
-                    color: const Color(0xFF15803D),
-                    icon: Icons.check_circle_outline_rounded,
-                  ),
-                ),
-                SizedBox(
-                  width: cardWidth,
-                  child: _StatCard(
-                    label: 'Izin',
-                    value: '$jmlIzin',
-                    color: const Color(0xFF1D4ED8),
-                    icon: Icons.description_outlined,
-                  ),
-                ),
-                SizedBox(
-                  width: cardWidth,
-                  child: _StatCard(
-                    label: 'Capaian',
-                    value: '$persen%',
-                    color: const Color(0xFF0F766E),
-                    icon: Icons.pie_chart_outline_rounded,
-                  ),
-                ),
-                SizedBox(
-                  width: cardWidth,
-                  child: _StatCard(
-                    label: 'Poin',
-                    value: '$totalPoin',
-                    color: const Color(0xFF6D28D9),
-                    icon: Icons.stars_rounded,
-                  ),
-                ),
-              ],
-            );
-          },
-        ),
-        const SizedBox(height: 14),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            const Text(
-              'Jadwal Shift & Rapat Kantor',
-              style: TextStyle(
-                fontSize: 14.5,
-                fontWeight: FontWeight.w800,
-                color: Color(0xFF0F172A),
-              ),
-            ),
-            const SizedBox(height: 7),
-            Wrap(
-              spacing: 6,
-              runSpacing: 2,
-              children:
-                  <String>['Semua', 'Belum Absen', 'Selesai'].map((String f) {
-                final bool active = _filter == f;
-                return ChoiceChip(
-                  label: Text(
-                    f,
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      color: active ? Colors.white : const Color(0xFF334155),
-                    ),
-                  ),
-                  selected: active,
-                  selectedColor: const Color(0xFF1E3A8A),
-                  showCheckmark: false,
-                  visualDensity: VisualDensity.compact,
-                  onSelected: (_) => setState(() => _filter = f),
-                );
-              }).toList(),
-            ),
-          ],
-        ),
-        const SizedBox(height: 10),
-        if (filtered.isEmpty)
-          const Card(
-            child: Padding(
-              padding: EdgeInsets.all(24),
-              child: Center(
-                child: Text(
-                  'Tidak ada jadwal pada filter ini.',
-                  style: TextStyle(color: Color(0xFF64748B)),
-                ),
-              ),
-            ),
-          )
-        else
-          ...filtered.map((JadwalKerjaShift jadwal) {
-            final LaporanPresensi? lap =
-                widget.controller.laporanUserUntukJadwal(jadwal.id);
-
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(15),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+              const SizedBox(height: 14),
+              LayoutBuilder(
+                builder: (BuildContext context, BoxConstraints constraints) {
+                  final int columns = constraints.maxWidth >= 620 ? 4 : 2;
+                  final double cardWidth =
+                      (constraints.maxWidth - (columns - 1) * 12) / columns;
+                  return Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
                     children: <Widget>[
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: <Widget>[
-                          SoftBadge.blue('${jadwal.id} • ${jadwal.kategori}'),
-                          Row(
-                            children: <Widget>[
-                              if (jadwal.spotCheckAktif) ...<Widget>[
-                                SoftBadge.purple(
-                                  'Spot-Check',
-                                  icon: Icons.radar_rounded,
-                                ),
-                                const SizedBox(width: 6),
-                              ],
-                              if (lap != null)
-                                SoftBadge.green(
-                                  lap.waktuKeluar != null
-                                      ? 'Tuntas (+${lap.poinDisiplin} Pts)'
-                                      : 'Hadir (+${lap.poinDisiplin} Pts)',
-                                  icon: Icons.verified_rounded,
-                                )
-                              else if (!jadwal.sesiDibuka)
-                                SoftBadge.red('Ditutup')
-                              else
-                                SoftBadge.amber('Belum Absen'),
-                            ],
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        jadwal.namaKegiatan,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w800,
-                          color: Color(0xFF0F172A),
+                      SizedBox(
+                        width: cardWidth,
+                        child: _StatCard(
+                          label: 'Hadir',
+                          value: '$jmlHadir',
+                          color: const Color(0xFF15803D),
+                          icon: Icons.check_circle_outline_rounded,
                         ),
                       ),
-                      const SizedBox(height: 6),
-                      KeyValueRow(label: 'Lokasi', value: jadwal.lokasi),
-                      KeyValueRow(
-                        label: 'Jadwal',
-                        value:
-                            '${GpsUtils.formatTanggal(jadwal.tanggal)} • ${GpsUtils.formatJam(jadwal.jamMulai)} – ${GpsUtils.formatJam(jadwal.jamSelesai)}',
-                      ),
-                      KeyValueRow(
-                        label: 'Radius & Kuorum',
-                        value:
-                            'Maks ${jadwal.radiusMeter.toInt()}m • ${jadwal.suaraVoting.length} Suara',
-                      ),
-                      const SizedBox(height: 10),
                       SizedBox(
-                        height: 40,
-                        child: ElevatedButton.icon(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: lap != null
-                                ? const Color(0xFF15803D)
-                                : (jadwal.sesiDibuka
-                                    ? const Color(0xFF1E3A8A)
-                                    : const Color(0xFF64748B)),
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                          ),
-                          onPressed: () => widget.onSelectJadwal(jadwal.id),
-                          icon: Icon(
-                            lap != null
-                                ? Icons.verified_user_rounded
-                                : Icons.arrow_forward_rounded,
-                            size: 16,
-                          ),
-                          label: Text(
-                            lap != null
-                                ? 'Lihat Bukti / Check-Out'
-                                : 'Buka Menu Presensi',
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 12,
-                            ),
-                          ),
+                        width: cardWidth,
+                        child: _StatCard(
+                          label: 'Izin / Sakit',
+                          value: '$jmlIzin',
+                          color: const Color(0xFF1E3A8A),
+                          icon: Icons.description_outlined,
+                        ),
+                      ),
+                      SizedBox(
+                        width: cardWidth,
+                        child: _StatCard(
+                          label: 'Capaian',
+                          value: '$persen%',
+                          color: const Color(0xFF0F766E),
+                          icon: Icons.pie_chart_outline_rounded,
+                        ),
+                      ),
+                      SizedBox(
+                        width: cardWidth,
+                        child: _StatCard(
+                          label: 'Poin',
+                          value: '$totalPoin',
+                          color: const Color(0xFFB45309),
+                          icon: Icons.stars_rounded,
                         ),
                       ),
                     ],
-                  ),
-                ),
+                  );
+                },
               ),
-            );
-          }),
-      ],
+              const SizedBox(height: 20),
+              LayoutBuilder(
+                builder: (BuildContext context, BoxConstraints constraints) {
+                  final Widget title = const Text(
+                    'Jadwal Shift & Kegiatan Kantor',
+                    style: TextStyle(
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w800,
+                      color: Color(0xFF0F172A),
+                    ),
+                  );
+                  final Widget chips = Wrap(
+                    spacing: 6,
+                    runSpacing: 4,
+                    children: <String>['Semua', 'Belum Absen', 'Selesai']
+                        .map((String f) {
+                      final bool active = _filter == f;
+                      return ChoiceChip(
+                        label: Text(
+                          f,
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w700,
+                            color: active
+                                ? Colors.white
+                                : const Color(0xFF334155),
+                          ),
+                        ),
+                        selected: active,
+                        selectedColor: const Color(0xFF1E3A8A),
+                        backgroundColor: Colors.white,
+                        side: BorderSide(
+                          color: active
+                              ? const Color(0xFF1E3A8A)
+                              : const Color(0xFFCBD5E1),
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        showCheckmark: false,
+                        visualDensity: VisualDensity.compact,
+                        onSelected: (_) => setState(() => _filter = f),
+                      );
+                    }).toList(),
+                  );
+
+                  if (constraints.maxWidth >= 600) {
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: <Widget>[
+                        Expanded(child: title),
+                        const SizedBox(width: 12),
+                        chips,
+                      ],
+                    );
+                  }
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      title,
+                      const SizedBox(height: 8),
+                      chips,
+                    ],
+                  );
+                },
+              ),
+              const SizedBox(height: 12),
+              if (filtered.isEmpty)
+                const Card(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 30),
+                    child: Column(
+                      children: <Widget>[
+                        Icon(
+                          Icons.event_available_rounded,
+                          size: 32,
+                          color: Color(0xFF94A3B8),
+                        ),
+                        SizedBox(height: 8),
+                        Text(
+                          'Tidak ada jadwal pada filter ini.',
+                          style: TextStyle(
+                            color: Color(0xFF64748B),
+                            fontSize: 12.8,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+              else
+                ...filtered.map((JadwalKerjaShift jadwal) {
+                  final LaporanPresensi? lap =
+                      widget.controller.laporanUserUntukJadwal(jadwal.id);
+                  final bool isHadir =
+                      lap != null && lap.jenis == JenisKehadiran.hadir;
+                  final Color actionColor = isHadir
+                      ? const Color(0xFF15803D)
+                      : (jadwal.sesiDibuka || lap != null
+                          ? const Color(0xFF1E3A8A)
+                          : const Color(0xFF64748B));
+                  final String actionLabel = lap != null
+                      ? (isHadir
+                          ? (lap.waktuKeluar != null
+                              ? 'Lihat Bukti Presensi'
+                              : 'Lihat Bukti / Check-Out')
+                          : 'Lihat Bukti Pengajuan')
+                      : 'Buka Menu Presensi';
+
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(18),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: <Widget>[
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 6,
+                              alignment: WrapAlignment.spaceBetween,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: <Widget>[
+                                SoftBadge.blue(
+                                  '${jadwal.id} • ${jadwal.kategori}',
+                                ),
+                                Wrap(
+                                  spacing: 6,
+                                  runSpacing: 6,
+                                  children: <Widget>[
+                                    if (jadwal.spotCheckAktif)
+                                      SoftBadge.purple(
+                                        'Spot-Check',
+                                        icon: Icons.radar_rounded,
+                                      ),
+                                    if (lap != null)
+                                      if (lap.jenis == JenisKehadiran.izin)
+                                        SoftBadge.blue(
+                                          'Izin (+${lap.poinDisiplin} Pts)',
+                                          icon: Icons.description_outlined,
+                                        )
+                                      else if (lap.jenis ==
+                                          JenisKehadiran.sakit)
+                                        SoftBadge.amber(
+                                          'Sakit (+${lap.poinDisiplin} Pts)',
+                                          icon: Icons.medical_services_outlined,
+                                        )
+                                      else
+                                        SoftBadge.green(
+                                          lap.waktuKeluar != null
+                                              ? 'Tuntas (+${lap.poinDisiplin} Pts)'
+                                              : 'Hadir (+${lap.poinDisiplin} Pts)',
+                                          icon: Icons.verified_rounded,
+                                        )
+                                    else if (!jadwal.sesiDibuka)
+                                      SoftBadge.red('Ditutup')
+                                    else
+                                      SoftBadge.amber('Belum Absen'),
+                                  ],
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 10),
+                            Text(
+                              jadwal.namaKegiatan,
+                              style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w800,
+                                color: Color(0xFF0F172A),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            KeyValueRow(
+                              label: 'Lokasi',
+                              value: jadwal.lokasi,
+                            ),
+                            KeyValueRow(
+                              label: 'Jadwal',
+                              value:
+                                  '${GpsUtils.formatTanggal(jadwal.tanggal)} • ${GpsUtils.formatJam(jadwal.jamMulai)} – ${GpsUtils.formatJam(jadwal.jamSelesai)}',
+                            ),
+                            KeyValueRow(
+                              label: 'Batas Radius',
+                              value:
+                                  'Maks. ${jadwal.radiusMeter.toInt()}m • ${jadwal.sesiDibuka ? 'Sesi Dibuka' : 'Sesi Ditutup'}',
+                              valueColor: jadwal.sesiDibuka
+                                  ? const Color(0xFF15803D)
+                                  : const Color(0xFFB91C1C),
+                            ),
+                            const Padding(
+                              padding: EdgeInsets.symmetric(vertical: 12),
+                              child: Divider(
+                                height: 1,
+                                color: Color(0xFFE2E8F0),
+                              ),
+                            ),
+                            LayoutBuilder(
+                              builder: (
+                                BuildContext context,
+                                BoxConstraints btnConstraints,
+                              ) {
+                                final Widget button = ElevatedButton.icon(
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: actionColor,
+                                    foregroundColor: Colors.white,
+                                    minimumSize: const Size(0, 42),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 18,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(11),
+                                    ),
+                                  ),
+                                  onPressed: () =>
+                                      widget.onSelectJadwal(jadwal.id),
+                                  icon: Icon(
+                                    lap != null
+                                        ? Icons.verified_user_rounded
+                                        : Icons.arrow_forward_rounded,
+                                    size: 16,
+                                  ),
+                                  label: Text(
+                                    actionLabel,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 12.5,
+                                    ),
+                                  ),
+                                );
+
+                                if (btnConstraints.maxWidth >= 520) {
+                                  return Align(
+                                    alignment: Alignment.centerRight,
+                                    child: button,
+                                  );
+                                }
+                                return SizedBox(
+                                  width: double.infinity,
+                                  child: button,
+                                );
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                }),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -405,57 +586,75 @@ class _DailyAttendanceSummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color statusColor = activeToday != null
+    final LaporanPresensi? active = activeToday;
+    final LaporanPresensi? latest = latestToday;
+
+    final Color statusColor = active != null
         ? const Color(0xFF15803D)
-        : latestToday == null
+        : latest == null
             ? const Color(0xFFB45309)
-            : const Color(0xFF1D4ED8);
+            : const Color(0xFF1E3A8A);
+    final Color softBg = active != null
+        ? const Color(0xFFDCFCE7)
+        : latest == null
+            ? const Color(0xFFFEF3C7)
+            : const Color(0xFFDBEAFE);
+    final IconData statusIcon = active != null
+        ? Icons.work_history_rounded
+        : latest == null
+            ? Icons.schedule_rounded
+            : latest.jenis == JenisKehadiran.izin
+                ? Icons.description_outlined
+                : latest.jenis == JenisKehadiran.sakit
+                    ? Icons.medical_services_outlined
+                    : Icons.task_alt_rounded;
+
     final String status;
     final String detail;
-
-    if (activeToday != null) {
-      status = 'Sedang bekerja';
+    if (active != null) {
+      status = 'Sedang Bekerja';
       detail =
-          'Masuk ${GpsUtils.formatJamSingkat(activeToday!.waktuMasuk)} • Check-out belum tercatat';
-    } else if (latestToday == null) {
-      status = 'Belum presensi hari ini';
-      detail = 'Catat kehadiran dengan GPS atau QR kantor.';
-    } else if (latestToday!.jenis == JenisKehadiran.izin) {
-      status = 'Izin tercatat';
-      detail = 'Pengajuan hari ini sudah tersimpan.';
-    } else if (latestToday!.jenis == JenisKehadiran.sakit) {
-      status = 'Sakit tercatat';
-      detail = 'Pengajuan hari ini sudah tersimpan.';
+          'Masuk ${GpsUtils.formatJamSingkat(active.waktuMasuk)} • Check-out belum tercatat';
+    } else if (latest == null) {
+      status = 'Belum Presensi Hari Ini';
+      detail = 'Catat kehadiran Anda dengan GPS atau QR kantor.';
+    } else if (latest.jenis == JenisKehadiran.izin) {
+      status = 'Izin Tercatat';
+      detail = 'Pengajuan izin hari ini sudah tersimpan.';
+    } else if (latest.jenis == JenisKehadiran.sakit) {
+      status = 'Sakit Tercatat';
+      detail = 'Keterangan sakit hari ini sudah tersimpan.';
     } else {
-      status = 'Presensi hari ini selesai';
-      detail = latestToday!.waktuKeluar == null
-          ? 'Masuk ${GpsUtils.formatJamSingkat(latestToday!.waktuMasuk)}'
-          : 'Masuk ${GpsUtils.formatJamSingkat(latestToday!.waktuMasuk)} • Pulang ${GpsUtils.formatJamSingkat(latestToday!.waktuKeluar!)}';
+      status = 'Presensi Hari Ini Selesai';
+      detail = latest.waktuKeluar == null
+          ? 'Masuk ${GpsUtils.formatJamSingkat(latest.waktuMasuk)}'
+          : 'Masuk ${GpsUtils.formatJamSingkat(latest.waktuMasuk)} • Pulang ${GpsUtils.formatJamSingkat(latest.waktuKeluar!)}';
     }
 
     return Material(
       color: Colors.white,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(16),
       child: InkWell(
         onTap: onOpen,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           decoration: BoxDecoration(
-            border: Border.all(color: const Color(0xFFE5EAF1)),
-            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: const Color(0xFFE2E8F0)),
+            borderRadius: BorderRadius.circular(16),
           ),
           child: Row(
             children: <Widget>[
               Container(
-                width: 3,
-                height: 48,
+                width: 42,
+                height: 42,
                 decoration: BoxDecoration(
-                  color: statusColor,
-                  borderRadius: BorderRadius.circular(3),
+                  color: softBg,
+                  borderRadius: BorderRadius.circular(12),
                 ),
+                child: Icon(statusIcon, color: statusColor, size: 21),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 13),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -464,17 +663,17 @@ class _DailyAttendanceSummaryCard extends StatelessWidget {
                       'CATATAN HARI INI',
                       style: TextStyle(
                         color: Color(0xFF64748B),
-                        fontSize: 9,
+                        fontSize: 9.5,
                         fontWeight: FontWeight.w800,
-                        letterSpacing: 1.1,
+                        letterSpacing: 1.0,
                       ),
                     ),
-                    const SizedBox(height: 3),
+                    const SizedBox(height: 2),
                     Text(
                       status,
                       style: TextStyle(
                         color: statusColor,
-                        fontSize: 13,
+                        fontSize: 13.5,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
@@ -485,17 +684,25 @@ class _DailyAttendanceSummaryCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: Color(0xFF64748B),
-                        fontSize: 10.5,
+                        fontSize: 11.5,
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
-              const Icon(
-                Icons.arrow_outward_rounded,
-                color: Color(0xFF334155),
-                size: 19,
+              const SizedBox(width: 10),
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF1F5F9),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(
+                  Icons.arrow_outward_rounded,
+                  color: Color(0xFF334155),
+                  size: 18,
+                ),
               ),
             ],
           ),
@@ -517,9 +724,12 @@ class KaryawanAbsensiHarianTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color paper = Color(0xFFF3EFE5);
-    const Color ink = Color(0xFF203A34);
-    const Color rust = Color(0xFFB84F37);
+    const Color navyDark = Color(0xFF0F172A);
+    const Color navyPrimary = Color(0xFF1E3A8A);
+    const Color greenAccent = Color(0xFF15803D);
+    const Color amberAccent = Color(0xFFB45309);
+    const Color slateMuted = Color(0xFF64748B);
+
     const List<String> monthNames = <String>[
       'JAN',
       'FEB',
@@ -582,6 +792,16 @@ class KaryawanAbsensiHarianTab extends StatelessWidget {
       }
     }
 
+    JadwalKerjaShift? openFallback;
+    if (todaySchedule == null) {
+      for (final JadwalKerjaShift schedule in controller.daftarJadwal) {
+        if (schedule.sesiDibuka) {
+          openFallback = schedule;
+          break;
+        }
+      }
+    }
+
     final List<_AttendanceTimelineMoment> moments =
         <_AttendanceTimelineMoment>[];
     DateTime? firstCheckIn;
@@ -596,9 +816,9 @@ class KaryawanAbsensiHarianTab extends StatelessWidget {
         moments.add(
           _AttendanceTimelineMoment(
             time: item.waktuMasuk,
-            title: 'Mulai kerja',
+            title: 'Mulai Kerja',
             detail: '${item.namaKegiatan} · ${item.metode}',
-            color: ink,
+            color: greenAccent,
           ),
         );
         if (item.waktuKeluar != null) {
@@ -609,7 +829,7 @@ class KaryawanAbsensiHarianTab extends StatelessWidget {
               detail: item.laporanKinerja?.isNotEmpty == true
                   ? item.laporanKinerja!
                   : 'Shift selesai',
-              color: rust,
+              color: navyPrimary,
             ),
           );
         }
@@ -618,11 +838,11 @@ class KaryawanAbsensiHarianTab extends StatelessWidget {
         moments.add(
           _AttendanceTimelineMoment(
             time: item.waktuMasuk,
-            title: isSick ? 'Keterangan sakit' : 'Pengajuan izin',
+            title: isSick ? 'Keterangan Sakit' : 'Pengajuan Izin',
             detail: item.catatan.isEmpty
                 ? item.statusVerifikasi.name
                 : item.catatan,
-            color: isSick ? rust : const Color(0xFF94703D),
+            color: isSick ? const Color(0xFFB91C1C) : amberAccent,
           ),
         );
       }
@@ -641,6 +861,11 @@ class KaryawanAbsensiHarianTab extends StatelessWidget {
                 : todayRecords.last.jenis == JenisKehadiran.izin
                     ? 'IZIN TERCATAT'
                     : 'SHIFT SELESAI';
+    final Color statusDotColor = activeRecord != null
+        ? const Color(0xFF4ADE80)
+        : todayRecords.isEmpty
+            ? const Color(0xFFFBBF24)
+            : const Color(0xFF93C5FD);
     final String firstInText = firstCheckIn == null
         ? '--:--'
         : GpsUtils.formatJamSingkat(firstCheckIn);
@@ -648,333 +873,436 @@ class KaryawanAbsensiHarianTab extends StatelessWidget {
         ? '0 mnt'
         : '${totalMinutes ~/ 60}j ${totalMinutes % 60}m';
 
+    final JadwalKerjaShift? activeSchedule = todaySchedule;
+    final JadwalKerjaShift? nextOpenSchedule = openFallback;
+
     return Container(
-      color: paper,
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 18, 18, 30),
-        children: <Widget>[
-          const Text(
-            'BUKU KERJA  /  PRESENSI',
-            style: TextStyle(
-              color: Color(0xFF807763),
-              fontSize: 10,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 1.5,
-            ),
-          ),
-          const SizedBox(height: 11),
-          Container(
-            padding: const EdgeInsets.fromLTRB(20, 20, 16, 16),
-            decoration: const BoxDecoration(
-              color: ink,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(24),
-                topRight: Radius.circular(5),
-                bottomLeft: Radius.circular(5),
-                bottomRight: Radius.circular(24),
+      color: const Color(0xFFF1F5F9),
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 860),
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 30),
+            children: <Widget>[
+              const Text(
+                'RINGKASAN HARIAN  /  PRESENSI',
+                style: TextStyle(
+                  color: slateMuted,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.4,
+                ),
               ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Row(
+              const SizedBox(height: 11),
+              Container(
+                padding: const EdgeInsets.fromLTRB(22, 20, 20, 16),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    colors: <Color>[navyDark, navyPrimary],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: <BoxShadow>[
+                    BoxShadow(
+                      color: navyDark.withAlpha(35),
+                      blurRadius: 18,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          const Text(
-                            'LEMBAR HARIAN',
-                            style: TextStyle(
-                              color: Color(0xFFC9D2B8),
-                              fontSize: 9,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 1.3,
-                            ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 9,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withAlpha(24),
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
+                                child: const Text(
+                                  'LEMBAR HARIAN',
+                                  style: TextStyle(
+                                    color: Color(0xFFBFDBFE),
+                                    fontSize: 9,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: 1.1,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              const Text(
+                                'Hari Ini',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 28,
+                                  height: 1.05,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(
+                                '${weekdayNames[now.weekday - 1]}  ·  ${GpsUtils.formatTanggal(now)}',
+                                style: const TextStyle(
+                                  color: Color(0xFFCBD5E1),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: 8),
-                          const Text(
-                            'Hari ini',
-                            style: TextStyle(
-                              color: Color(0xFFF6F0E3),
-                              fontFamily: 'Georgia',
-                              fontSize: 31,
-                              height: 1,
-                              fontWeight: FontWeight.w400,
-                            ),
+                        ),
+                        const SizedBox(width: 12),
+                        Container(
+                          width: 68,
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(14),
                           ),
-                          const SizedBox(height: 7),
-                          Text(
-                            '${weekdayNames[now.weekday - 1]}  ·  ${GpsUtils.formatTanggal(now)}',
-                            style: const TextStyle(
-                              color: Color(0xFFD4D9C9),
-                              fontSize: 11,
-                              fontWeight: FontWeight.w500,
-                            ),
+                          child: Column(
+                            children: <Widget>[
+                              Text(
+                                now.day.toString().padLeft(2, '0'),
+                                style: const TextStyle(
+                                  color: navyDark,
+                                  fontSize: 26,
+                                  height: 1,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
+                                monthNames[now.month - 1],
+                                style: const TextStyle(
+                                  color: navyPrimary,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: 0.9,
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
+                        ),
+                      ],
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      child: Divider(
+                        height: 1,
+                        color: Colors.white.withAlpha(35),
                       ),
                     ),
-                    Container(
-                      width: 66,
-                      padding: const EdgeInsets.symmetric(vertical: 9),
-                      decoration: BoxDecoration(
-                        color: rust,
-                        borderRadius: BorderRadius.circular(3),
-                      ),
-                      child: Column(
-                        children: <Widget>[
-                          Text(
-                            now.day.toString().padLeft(2, '0'),
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontFamily: 'Georgia',
-                              fontSize: 27,
-                              height: 1,
-                            ),
+                    Row(
+                      children: <Widget>[
+                        Container(
+                          width: 8,
+                          height: 8,
+                          decoration: BoxDecoration(
+                            color: statusDotColor,
+                            shape: BoxShape.circle,
                           ),
-                          const SizedBox(height: 3),
-                          Text(
-                            monthNames[now.month - 1],
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            status,
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 9,
+                              fontSize: 10.5,
                               fontWeight: FontWeight.w800,
-                              letterSpacing: 1,
+                              letterSpacing: 0.7,
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                        Text(
+                          '${todayRecords.length} catatan',
+                          style: const TextStyle(
+                            color: Color(0xFFCBD5E1),
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 14),
-                  child: Divider(height: 1, color: Color(0xFF4A6258)),
+              ),
+              const SizedBox(height: 14),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 15, horizontal: 12),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  borderRadius: BorderRadius.circular(16),
                 ),
-                Row(
+                child: Row(
                   children: <Widget>[
-                    Container(
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: activeRecord == null
-                            ? const Color(0xFFD4A65F)
-                            : const Color(0xFF9BC7A5),
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        status,
-                        style: const TextStyle(
-                          color: Color(0xFFF6F0E3),
-                          fontSize: 10,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.8,
-                        ),
-                      ),
-                    ),
-                    Text(
-                      '${todayRecords.length} catatan',
-                      style: const TextStyle(
-                        color: Color(0xFFCAD2C4),
-                        fontSize: 10,
-                      ),
+                    _DailyMetric(label: 'MASUK', value: firstInText),
+                    _metricDivider(),
+                    _DailyMetric(label: 'DURASI', value: durationText),
+                    _metricDivider(),
+                    _DailyMetric(
+                      label: 'METODE',
+                      value: todayRecords.isEmpty
+                          ? '—'
+                          : todayRecords.last.metode.split(' ').first,
                     ),
                   ],
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-          Container(
-            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
-            decoration: BoxDecoration(
-              color: const Color(0xFFFFFBF2),
-              border: Border.all(color: const Color(0xFFE3DAC8)),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Row(
-              children: <Widget>[
-                _DailyMetric(label: 'MASUK', value: firstInText),
-                _metricDivider(),
-                _DailyMetric(label: 'DURASI', value: durationText),
-                _metricDivider(),
-                _DailyMetric(
-                  label: 'METODE',
-                  value: todayRecords.isEmpty
-                      ? '—'
-                      : todayRecords.last.metode.split(' ').first,
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 23),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: <Widget>[
-              const Expanded(
-                child: Text(
-                  'Jejak hari ini',
-                  style: TextStyle(
-                    color: ink,
-                    fontFamily: 'Georgia',
-                    fontSize: 22,
-                    fontWeight: FontWeight.w400,
-                  ),
-                ),
               ),
-              Text(
-                todayRecords.isEmpty ? 'KOSONG' : 'WAKTU LOKAL · WIB',
-                style: const TextStyle(
-                  color: Color(0xFF807763),
-                  fontSize: 8.5,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 1,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Container(
-            padding: const EdgeInsets.fromLTRB(14, 15, 14, 5),
-            decoration: BoxDecoration(
-              color: const Color(0xFFFFFBF2),
-              border: Border.all(color: const Color(0xFFE3DAC8)),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: moments.isEmpty
-                ? const Padding(
-                    padding: EdgeInsets.fromLTRB(4, 10, 4, 16),
-                    child: Text(
-                      'Belum ada catatan. Waktu masuk dan pulang akan muncul di sini setelah presensi tercatat.',
-                      style: TextStyle(
-                        color: Color(0xFF716B5F),
-                        fontSize: 12,
-                        height: 1.45,
-                      ),
-                    ),
-                  )
-                : Column(
-                    children: <Widget>[
-                      for (int i = 0; i < moments.length; i++)
-                        _AttendanceTimelineRow(
-                          moment: moments[i],
-                          isLast: i == moments.length - 1,
-                        ),
-                    ],
-                  ),
-          ),
-          const SizedBox(height: 19),
-          if (todaySchedule != null) ...<Widget>[
-            Row(
-              children: <Widget>[
-                const Expanded(
-                  child: Text(
-                    'Agenda shift',
-                    style: TextStyle(
-                      color: ink,
-                      fontFamily: 'Georgia',
-                      fontSize: 20,
-                    ),
-                  ),
-                ),
-                Text(
-                  todaySchedule.sesiDibuka ? 'TERBUKA' : 'DITUTUP',
-                  style: TextStyle(
-                    color: todaySchedule.sesiDibuka
-                        ? const Color(0xFF3D755A)
-                        : const Color(0xFF9A5A43),
-                    fontSize: 9,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 9),
-            Container(
-              padding: const EdgeInsets.all(15),
-              decoration: BoxDecoration(
-                color: const Color(0xFFE5E9D9),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              const SizedBox(height: 22),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: <Widget>[
+                  const Expanded(
+                    child: Text(
+                      'Jejak Hari Ini',
+                      style: TextStyle(
+                        color: navyDark,
+                        fontSize: 16.5,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
                   Text(
-                    todaySchedule.namaKegiatan,
+                    todayRecords.isEmpty ? 'BELUM ADA' : 'WAKTU LOKAL · WIB',
                     style: const TextStyle(
-                      color: ink,
-                      fontSize: 15,
+                      color: slateMuted,
+                      fontSize: 9.5,
                       fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  const SizedBox(height: 5),
-                  Text(
-                    '${GpsUtils.formatJam(todaySchedule.jamMulai)} – ${GpsUtils.formatJam(todaySchedule.jamSelesai)}  ·  ${todaySchedule.lokasi}',
-                    style: const TextStyle(
-                      color: Color(0xFF56645A),
-                      fontSize: 11,
-                      height: 1.35,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    width: double.infinity,
-                    child: FilledButton(
-                      onPressed: () => onSelectJadwal(todaySchedule!.id),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: ink,
-                        foregroundColor: const Color(0xFFF6F0E3),
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                      child: Text(
-                        activeRecord != null
-                            ? 'Lanjutkan shift'
-                            : todayRecords.isEmpty
-                                ? 'Buka presensi'
-                                : 'Lihat detail presensi',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 12,
-                        ),
-                      ),
+                      letterSpacing: 0.9,
                     ),
                   ),
                 ],
               ),
-            ),
-          ] else
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                border: Border.all(color: const Color(0xFFE3DAC8)),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: const Text(
-                'Belum ada agenda shift untuk hari ini.',
-                style: TextStyle(
-                  color: Color(0xFF716B5F),
-                  fontSize: 12,
+              const SizedBox(height: 10),
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  borderRadius: BorderRadius.circular(16),
                 ),
+                child: moments.isEmpty
+                    ? const Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 14,
+                        ),
+                        child: Row(
+                          children: <Widget>[
+                            CircleAvatar(
+                              radius: 21,
+                              backgroundColor: Color(0xFFF1F5F9),
+                              child: Icon(
+                                Icons.history_toggle_off_rounded,
+                                color: slateMuted,
+                                size: 22,
+                              ),
+                            ),
+                            SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: <Widget>[
+                                  Text(
+                                    'Belum ada catatan presensi',
+                                    style: TextStyle(
+                                      color: navyDark,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  SizedBox(height: 3),
+                                  Text(
+                                    'Waktu masuk dan pulang akan muncul di sini setelah presensi tercatat.',
+                                    style: TextStyle(
+                                      color: slateMuted,
+                                      fontSize: 12,
+                                      height: 1.4,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                    : Column(
+                        children: <Widget>[
+                          for (int i = 0; i < moments.length; i++)
+                            _AttendanceTimelineRow(
+                              moment: moments[i],
+                              isLast: i == moments.length - 1,
+                            ),
+                        ],
+                      ),
               ),
-            ),
-        ],
+              const SizedBox(height: 20),
+              Row(
+                children: <Widget>[
+                  const Expanded(
+                    child: Text(
+                      'Agenda Shift',
+                      style: TextStyle(
+                        color: navyDark,
+                        fontSize: 16.5,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                  if (activeSchedule != null)
+                    activeSchedule.sesiDibuka
+                        ? SoftBadge.green('Terbuka')
+                        : SoftBadge.red('Ditutup'),
+                ],
+              ),
+              const SizedBox(height: 10),
+              if (activeSchedule != null)
+                Container(
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        activeSchedule.namaKegiatan,
+                        style: const TextStyle(
+                          color: navyDark,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Row(
+                        children: <Widget>[
+                          const Icon(
+                            Icons.schedule_rounded,
+                            size: 14,
+                            color: slateMuted,
+                          ),
+                          const SizedBox(width: 5),
+                          Expanded(
+                            child: Text(
+                              '${GpsUtils.formatJam(activeSchedule.jamMulai)} – ${GpsUtils.formatJam(activeSchedule.jamSelesai)}  ·  ${activeSchedule.lokasi}',
+                              style: const TextStyle(
+                                color: slateMuted,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: ElevatedButton.icon(
+                          onPressed: () => onSelectJadwal(activeSchedule.id),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: navyPrimary,
+                            foregroundColor: Colors.white,
+                            minimumSize: const Size(0, 42),
+                            padding: const EdgeInsets.symmetric(horizontal: 18),
+                          ),
+                          icon: const Icon(
+                            Icons.arrow_forward_rounded,
+                            size: 16,
+                          ),
+                          label: Text(
+                            activeRecord != null
+                                ? 'Lanjutkan Shift'
+                                : todayRecords.isEmpty
+                                    ? 'Buka Presensi'
+                                    : 'Lihat Detail Presensi',
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              else
+                Container(
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Wrap(
+                    spacing: 14,
+                    runSpacing: 12,
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: <Widget>[
+                      const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          CircleAvatar(
+                            radius: 20,
+                            backgroundColor: Color(0xFFEFF6FF),
+                            child: Icon(
+                              Icons.event_busy_outlined,
+                              color: navyPrimary,
+                              size: 20,
+                            ),
+                          ),
+                          SizedBox(width: 12),
+                          Text(
+                            'Belum ada agenda shift untuk hari ini.',
+                            style: TextStyle(
+                              color: slateMuted,
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (nextOpenSchedule != null)
+                        ElevatedButton.icon(
+                          onPressed: () => onSelectJadwal(nextOpenSchedule.id),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: navyPrimary,
+                            foregroundColor: Colors.white,
+                            minimumSize: const Size(0, 40),
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                          ),
+                          icon: const Icon(Icons.my_location_rounded, size: 15),
+                          label: Text(
+                            'Buka Shift Aktif (${nextOpenSchedule.id})',
+                            style: const TextStyle(fontSize: 12),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }
 
   Widget _metricDivider() => Container(
         width: 1,
-        height: 30,
-        color: const Color(0xFFE3DAC8),
+        height: 32,
+        color: const Color(0xFFE2E8F0),
         margin: const EdgeInsets.symmetric(horizontal: 8),
       );
 }
@@ -995,20 +1323,20 @@ class _DailyMetric extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                color: Color(0xFF807763),
-                fontSize: 8,
+                color: Color(0xFF64748B),
+                fontSize: 9.5,
                 fontWeight: FontWeight.w800,
-                letterSpacing: 0.8,
+                letterSpacing: 0.9,
               ),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 5),
             Text(
               value,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                color: Color(0xFF203A34),
-                fontSize: 13,
+                color: Color(0xFF0F172A),
+                fontSize: 15,
                 fontWeight: FontWeight.w800,
               ),
             ),
@@ -1061,9 +1389,9 @@ class _AttendanceTimelineRow extends StatelessWidget {
                   if (!isLast)
                     Expanded(
                       child: Container(
-                        width: 1,
+                        width: 1.5,
                         margin: const EdgeInsets.symmetric(vertical: 4),
-                        color: const Color(0xFFD8D0BF),
+                        color: const Color(0xFFE2E8F0),
                       ),
                     ),
                 ],
@@ -1071,7 +1399,7 @@ class _AttendanceTimelineRow extends StatelessWidget {
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.only(bottom: 17),
+                padding: EdgeInsets.only(bottom: isLast ? 2 : 16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -1081,9 +1409,9 @@ class _AttendanceTimelineRow extends StatelessWidget {
                           child: Text(
                             moment.title,
                             style: const TextStyle(
-                              color: Color(0xFF203A34),
-                              fontSize: 12,
-                              fontWeight: FontWeight.w800,
+                              color: Color(0xFF0F172A),
+                              fontSize: 12.8,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),
@@ -1091,7 +1419,7 @@ class _AttendanceTimelineRow extends StatelessWidget {
                           GpsUtils.formatJamSingkat(moment.time),
                           style: TextStyle(
                             color: moment.color,
-                            fontSize: 11,
+                            fontSize: 11.5,
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -1103,8 +1431,8 @@ class _AttendanceTimelineRow extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: Color(0xFF716B5F),
-                        fontSize: 10.5,
+                        color: Color(0xFF64748B),
+                        fontSize: 11.5,
                         height: 1.35,
                       ),
                     ),
@@ -1134,17 +1462,17 @@ class _StatCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
         child: Row(
           children: <Widget>[
             Container(
-              width: 36,
-              height: 36,
+              width: 38,
+              height: 38,
               decoration: BoxDecoration(
-                color: color.withAlpha(18),
+                color: color.withAlpha(20),
                 borderRadius: BorderRadius.circular(11),
               ),
-              child: Icon(icon, color: color, size: 18),
+              child: Icon(icon, color: color, size: 19),
             ),
             const SizedBox(width: 11),
             Expanded(
@@ -1154,17 +1482,19 @@ class _StatCard extends StatelessWidget {
                   Text(
                     value,
                     style: TextStyle(
-                      fontSize: 17,
+                      fontSize: 18,
                       height: 1.1,
                       fontWeight: FontWeight.w800,
                       color: color,
                     ),
                   ),
-                  const SizedBox(height: 3),
+                  const SizedBox(height: 2),
                   Text(
                     label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontSize: 11,
+                      fontSize: 11.2,
                       color: Color(0xFF64748B),
                       fontWeight: FontWeight.w600,
                     ),
